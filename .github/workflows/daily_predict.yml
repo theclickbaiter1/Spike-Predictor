@@ -1,12 +1,7 @@
 name: Daily Spike Prediction
 
 on:
-  # Option 1: GitHub cron (may delay 15-60 min)
-  # Runs at 7:00 AM ET (12:00 UTC) Mon-Fri to account for delay
-  schedule:
-    - cron: "0 12 * * 1-5"
-
-  # Option 2: External trigger (exact timing via cron-job.org or similar)
+  # Triggered by Cloudflare Worker cron or manual dispatch
   workflow_dispatch:
 
 jobs:
@@ -26,11 +21,19 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Cache news + earnings data
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/news_cache
+            data/earnings_cache
+          key: spike-data-cache-${{ github.run_id }}
+          restore-keys: spike-data-cache-
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
       - name: Download saved model
-        # The model files are stored as a GitHub Actions artifact from the last retrain
         uses: dawidd6/action-download-artifact@v3
         with:
           name: spike-model
@@ -43,13 +46,13 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-        run: python spike_detector.py
+        run: python predict/spike_detector.py
 
       - name: Send Telegram alert
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python notify.py
+        run: python predict/notify.py
 
       - name: Save watchlist artifact
         uses: actions/upload-artifact@v4
