@@ -1,0 +1,29 @@
+# Baseline historical evaluation
+
+- Validation days: **30**
+- Mean spike precision (all predicted spikes): **27.9%**
+- Mean direction accuracy: **35.1%**
+- Mean long signal return: **+0.108%**
+- Mean short signal return: **-0.335%**
+
+## Trade tier @ threshold 0.75
+
+- Signals: **7** across **3** days
+- Precision: **14.3%**
+- Direction accuracy on true spikes: **0.0%**
+- Mean signed return: **-0.701%**
+- Mean net EV proxy (after 0.15% costs): **-0.851%**
+- Winrate: **57.1%**
+
+## Placed paper trades (from trade logs)
+
+- Trades with realized open→close returns: **17**
+- Mean signed return: **-0.475%**
+- Mean net EV proxy: **-0.625%**
+- Winrate: **47.1%**
+- Sum signed returns (equal-weight): **-8.07%**
+
+## Autonomy gates (defaults)
+
+- Accept a candidate only if holdout trade precision ≥ 40% **and** mean net EV proxy ≥ 0.
+- Never auto-deploy; write `output/autonomy/proposals/…` and open a PR for review.
