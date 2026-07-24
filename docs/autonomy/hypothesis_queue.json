@@ -1,0 +1,93 @@
+[
+  {
+    "id": "sentiment_direction_align",
+    "title": "Require overnight sentiment sign to match trade direction",
+    "type": "trade_filter",
+    "stable": true,
+    "implemented": true,
+    "params": {
+      "REQUIRE_SENTIMENT_DIRECTION_ALIGNMENT": true
+    },
+    "rationale": "Research sprint hist_sent_align_th055: +1.31% net EV on live history (n=23). Implemented in config + trade.py gates."
+  },
+  {
+    "id": "thresh_floor_sweep",
+    "title": "Raise MIN_TRADE_THRESHOLD / EV edge floors",
+    "type": "config_sweep",
+    "stable": true,
+    "params": {
+      "MIN_TRADE_THRESHOLD": [0.75, 0.8],
+      "EV_MIN_EDGE": [0.0025, 0.004]
+    },
+    "rationale": "Historical @0.75 trade tier still low precision; fewer higher-confidence trades."
+  },
+  {
+    "id": "long_only_bias",
+    "title": "Prefer LONG over SHORT until short EV ≥ 0",
+    "type": "trade_filter",
+    "stable": true,
+    "params": {
+      "SKIP_SHORTS": true
+    },
+    "rationale": "Validation history shows mean short signal return negative."
+  },
+  {
+    "id": "direction_margin_up",
+    "title": "Increase DIRECTION_MARGIN_MIN",
+    "type": "config_sweep",
+    "stable": true,
+    "params": {
+      "DIRECTION_MARGIN_MIN": [0.18, 0.25, 0.3]
+    },
+    "rationale": "Direction accuracy historically weak; require stronger dir confidence."
+  },
+  {
+    "id": "research_ingest",
+    "title": "Ingest rare-event / jump-detection papers",
+    "type": "research",
+    "stable": true,
+    "params": {
+      "query": "intraday jump detection rare event stock spike prediction premarket volume",
+      "max_results": 8
+    },
+    "rationale": "Seed stable research ideas before feature experiments."
+  },
+  {
+    "id": "liquidity_jump_features",
+    "title": "Add liquidity-based jump-arrival features (paper 1912.07165)",
+    "type": "feature_proposal",
+    "stable": true,
+    "params": {
+      "features": [
+        "spread_widen_z",
+        "depth_imbalance",
+        "amihud_illiq_5m",
+        "volume_surprise_vs_tod"
+      ],
+      "paper": "docs/research/predicting-intraday-jumps-in-stock-prices-using-liquidity-measures-and-technical.md"
+    },
+    "rationale": "Kong et al. find liquidity + technical indicators predict jump arrival/direction; RF strongest. Map to Alpaca-available proxies first."
+  },
+  {
+    "id": "volume_forecast_gate",
+    "title": "Gate trades on ML intraday volume forecast (paper 2505.08180)",
+    "type": "trade_filter",
+    "stable": true,
+    "params": {
+      "MIN_VOLUME_SURPRISE": 1.5,
+      "REQUIRE_PM_VOLUME_RATIO": 2.0
+    },
+    "rationale": "Volume-forecast paper: abnormal volume regimes precede large moves; require elevated premarket/open volume before trading."
+  },
+  {
+    "id": "research_liquidity_round2",
+    "title": "Research: liquidity / order-book jump predictors",
+    "type": "research",
+    "stable": true,
+    "params": {
+      "query": "limit order book liquidity imbalance jump prediction equity machine learning",
+      "max_results": 8
+    },
+    "rationale": "Second research pass focused on LOB/liquidity features we can approximate with bar/quote data."
+  }
+]
