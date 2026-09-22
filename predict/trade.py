@@ -524,6 +524,18 @@ def load_signals_from_watchlist(csv_path: Path) -> list[dict]:
         sys.exit(1)
 
     df = pd.read_csv(csv_path)
+
+    # The docstring above states the invariant; this enforces it. A watchlist
+    # built at or after the open, or one from another session, is refused here
+    # rather than silently traded.
+    from predict.provenance import StaleWatchlist, check_watchlist
+    try:
+        for note in check_watchlist(df):
+            print(f"  ⚠ {note}")
+    except StaleWatchlist as exc:
+        print(f"  ❌ {exc}")
+        sys.exit(1)
+
     vix = df["vix"].iloc[0] if "vix" in df.columns and len(df) else None
     if vix is not None and pd.notna(vix) and float(vix) >= SKIP_TRADE_VIX_ABOVE:
         print(f"  ⚠ VIX {float(vix):.1f} ≥ {SKIP_TRADE_VIX_ABOVE:.0f} — no new entries from watchlist.")

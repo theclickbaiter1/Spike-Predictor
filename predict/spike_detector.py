@@ -564,6 +564,11 @@ def run_predict():
 
     date_str = today.strftime("%Y-%m-%d")
     csv_path = OUTPUT_DIR / f"watchlist_{date_str}.csv"
+    # Stamp WHEN and WHICH SESSION before writing. Without this the delayed
+    # run cannot tell a 9:15 snapshot from a 10:00 regeneration, and that
+    # distinction is the whole reason the delayed run reads a file at all.
+    from predict.provenance import stamp_provenance
+    stamp_provenance(results_df, datetime.now(ET))
     results_df.to_csv(csv_path, index=False)
     print(f"  📄 Watchlist saved to {csv_path}")
 
