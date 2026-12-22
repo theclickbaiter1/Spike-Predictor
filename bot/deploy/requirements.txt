@@ -1,0 +1,7 @@
+# Same versions as the machine this was tested on. The -cpu build skips ~2 GB of CUDA libraries.
+xgboost-cpu==3.2.0; sys_platform == "linux"
+xgboost==3.2.0; sys_platform != "linux"
+numpy==2.4.6
+pandas==3.0.5
+requests==2.33.1
+scikit-learn==1.9.0
