@@ -1,0 +1,143 @@
+== data checks
+SPY own total return vs Yahoo adjusted, %/yr: 0.002 largest day gap 2.5 bp; biggest calendar gap 7.0 days
+EFA own total return vs Yahoo adjusted, %/yr: 0.0 largest day gap 6.0 bp; biggest calendar gap 7.0 days
+IEF own total return vs Yahoo adjusted, %/yr: -0.0 largest day gap 1.2 bp; biggest calendar gap 5.0 days
+AGG own total return vs Yahoo adjusted, %/yr: 0.0 largest day gap 0.6 bp; biggest calendar gap 5.0 days
+DBC own total return vs Yahoo adjusted, %/yr: 0.002 largest day gap 4.4 bp; biggest calendar gap 5.0 days
+SPY years {2008: np.float64(-36.8), 2020: np.float64(18.3), 2022: np.float64(-18.2), 2023: np.float64(26.2), 2024: np.float64(24.9), 2025: np.float64(17.7)}
+T-bill model vs BIL %/yr 1.44 1.4
+GLD vs GC_F overlap to 2010: monthly corr 0.996 %/yr [20.3, 20.8]
+DBC vs PCRIX overlap to 2010: monthly corr 0.928 %/yr [7.6, 8.2]
+AGG vs VBMFX overlap to 2010: monthly corr 0.934 %/yr [4.7, 4.8]
+
+== choice on DEV only, mean Sharpe over rebalance days: {'V1 SPY>10mo': np.float64(0.593), 'V2 GTAA5': np.float64(0.678), 'V3 dual mom': np.float64(0.605), 'V4 top2': np.float64(0.655), 'V5 top1': np.float64(0.407)} -> V2 GTAA5
+
+== DEV to 2020: 2003-08-04 to 2020-12-31
+                cagr   vol  sharpe  maxdd         worst  orders  turn         ci        gap vs SPY  $1000/yr  aftertax
+name                                                                                                                  
+V1 SPY>10mo      8.6  12.6    0.63  -21.1   -8.4 (2015)     2.5   1.3  3.1..14.2   -1.5 [-7.3,5.6]        86        66
+V2 GTAA5         6.0   7.5    0.66  -13.5   -5.1 (2015)    50.5   1.6   2.5..9.7  -4.1 [-10.9,4.2]        60        46
+V3 dual mom      8.8  15.9    0.54  -33.7   -7.9 (2015)     2.8   1.4  3.1..14.7   -1.4 [-8.0,6.1]        88        67
+V4 top2          9.7  13.1    0.69  -23.9  -10.4 (2011)    25.6   2.1  3.9..15.7   -0.4 [-7.5,8.1]        97        75
+V5 top1          6.4  17.1    0.38  -30.9  -15.2 (2015)     7.4   3.7  0.1..12.9  -3.7 [-11.3,5.3]        64        47
+fixed 20% each   7.3  11.2    0.59  -34.6  -18.5 (2008)    52.4   0.2  1.6..12.8   -2.8 [-8.0,2.6]        73        56
+60/40            8.6  10.4    0.74  -32.2  -17.7 (2008)    22.5   0.1  3.9..12.3   -1.5 [-5.1,2.5]        86        66
+SPY held        10.1  19.1    0.54  -55.2  -36.8 (2008)     0.0   0.0  1.5..17.1               NaN       101        92
+T-bills          1.2   0.1    0.00   -0.3   -0.1 (2014)     0.0   0.0   0.5..1.9               NaN        12         9
+   across 22 rebalance days:
+                cagr min   med    max  sharpe med   min   max  dd worst  dd best  days beating SPY
+name                                                                                              
+V1 SPY>10mo         6.51  8.52  10.93        0.60  0.46  0.83    -36.10   -17.31                 1
+V2 GTAA5            5.22  6.23   7.12        0.69  0.56  0.82    -15.94   -10.25                 0
+V3 dual mom         8.77  9.95  11.98        0.61  0.54  0.75    -33.78   -22.02                 8
+V4 top2             7.82  9.26  10.95        0.65  0.55  0.78    -40.34   -22.97                 4
+V5 top1             3.87  6.92   8.65        0.41  0.24  0.50    -44.72   -30.49                 0
+fixed 20% each      7.26  7.31   7.37        0.58  0.58  0.59    -34.78   -33.60                 0
+60/40               8.51  8.57   8.66        0.73  0.72  0.74    -32.52   -31.60                 0
+
+== TEST 2021 on: 2021-01-04 to 2026-12-21
+                cagr   vol  sharpe  maxdd         worst  orders  turn          ci         gap vs SPY  $1000/yr  aftertax
+name                                                                                                                    
+V1 SPY>10mo      7.3  12.8    0.35  -26.5  -21.0 (2022)     4.0   2.0  -3.1..16.5  -6.2 [-10.7,-1.6]        73        55
+V2 GTAA5         8.0   7.7    0.60   -7.3   -2.6 (2022)    51.8   1.8   2.6..14.2   -5.5 [-14.1,3.2]        80        61
+V3 dual mom     10.0  14.7    0.50  -21.2  -15.6 (2022)     4.4   2.2  -0.4..20.0    -3.4 [-9.5,1.7]       100        77
+V4 top2         12.8  13.7    0.71  -17.8   -1.7 (2023)    27.6   2.4   2.2..23.6  -0.7 [-12.8,11.3]       128        98
+V5 top1         18.9  20.4    0.79  -33.1   -4.0 (2023)     5.4   2.7   1.0..38.1  +5.4 [-14.1,26.4]       189       146
+fixed 20% each   9.6  10.2    0.62  -16.3   -5.9 (2022)    53.8   0.2   2.0..17.3   -3.9 [-11.1,3.1]        96        73
+60/40            7.3  10.7    0.41  -21.2  -16.6 (2022)    22.9   0.1  -1.3..14.1   -6.1 [-9.4,-2.8]        73        56
+SPY held        13.5  16.9    0.64  -24.5  -18.2 (2022)     0.0   0.0   1.8..22.9                NaN       135       118
+T-bills          3.4   0.2    0.00   -0.1   -0.1 (2021)     0.0   0.0    1.8..4.7                NaN        34        26
+   across 22 rebalance days:
+                cagr min    med    max  sharpe med   min   max  dd worst  dd best  days beating SPY
+name                                                                                               
+V1 SPY>10mo         6.71   9.44  12.73        0.49  0.31  0.76    -30.29   -11.62                 0
+V2 GTAA5            7.32   8.49   9.52        0.65  0.53  0.80     -9.40    -5.68                 0
+V3 dual mom         5.71   7.81  10.28        0.35  0.23  0.50    -29.77   -20.51                 0
+V4 top2            11.34  13.95  16.58        0.79  0.61  0.96    -23.00   -12.69                15
+V5 top1            12.58  18.35  24.94        0.77  0.52  1.02    -38.74   -23.19                21
+fixed 20% each      9.59   9.67   9.75        0.63  0.62  0.64    -16.41   -15.93                 0
+60/40               7.29   7.35   7.43        0.41  0.40  0.41    -21.31   -21.01                 0
+
+== ALL: 2003-08-04 to 2026-12-21
+                cagr   vol  sharpe  maxdd         worst  orders  turn         ci        gap vs SPY  $1000/yr  aftertax
+name                                                                                                                  
+V1 SPY>10mo      8.3  12.6    0.56  -26.5  -21.0 (2022)     2.9   1.5  3.4..13.2   -2.7 [-7.1,2.7]        83        63
+V2 GTAA5         6.5   7.5    0.65  -13.5   -5.1 (2015)    50.8   1.7   3.5..9.5  -4.5 [-10.4,2.3]        65        50
+V3 dual mom      9.1  15.6    0.53  -33.7  -15.6 (2022)     3.2   1.6  4.0..14.2   -1.9 [-7.2,3.9]        91        70
+V4 top2         10.5  13.2    0.69  -23.9  -10.4 (2011)    26.1   2.1  5.6..15.6   -0.5 [-6.6,6.5]       105        80
+V5 top1          9.5  18.0    0.50  -33.1  -15.2 (2015)     6.9   3.4  2.9..16.8   -1.5 [-9.1,7.1]        95        73
+fixed 20% each   7.9  10.9    0.59  -34.6  -18.5 (2008)    52.7   0.2  3.4..12.0   -3.1 [-7.5,1.5]        79        60
+60/40            8.3  10.5    0.65  -32.2  -17.7 (2008)    22.6   0.1  4.3..11.6   -2.7 [-5.9,0.8]        83        63
+SPY held        11.0  18.6    0.56  -55.2  -36.8 (2008)     0.0   0.0  3.8..17.2               NaN       110       101
+T-bills          1.7   0.2    0.00   -0.3   -0.1 (2014)     0.0   0.0   1.0..2.5               NaN        17        13
+   across 22 rebalance days:
+                cagr min    med    max  sharpe med   min   max  dd worst  dd best  days beating SPY
+name                                                                                               
+V1 SPY>10mo         7.31   8.52  10.44        0.57  0.47  0.73    -36.10   -17.31                 0
+V2 GTAA5            6.24   6.74   7.45        0.68  0.61  0.77    -15.94   -10.25                 0
+V3 dual mom         8.24   9.33  10.64        0.55  0.48  0.64    -33.78   -24.34                 0
+V4 top2             9.60  10.41  12.06        0.68  0.63  0.81    -40.34   -23.00                 6
+V5 top1             6.77   9.80  11.97        0.52  0.36  0.62    -44.72   -31.61                 4
+fixed 20% each      7.87   7.90   7.96        0.59  0.59  0.60    -34.78   -33.60                 0
+60/40               8.21   8.26   8.32        0.65  0.64  0.65    -32.52   -31.60                 0
+
+== ALL period, stress (last-day): CAGR% / Sharpe
+V1 SPY>10mo | base 8.3/0.56 | fill +1 day 8.5/0.57 | 2x cost 8.1/0.55
+V2 GTAA5 | base 6.5/0.65 | fill +1 day 6.6/0.67 | 2x cost 6.3/0.62
+V3 dual mom | base 9.1/0.53 | fill +1 day 8.9/0.52 | 2x cost 8.9/0.52
+V4 top2 | base 10.5/0.69 | fill +1 day 10.2/0.67 | 2x cost 10.2/0.68
+V5 top1 | base 9.5/0.50 | fill +1 day 9.0/0.47 | 2x cost 9.0/0.48
+
+== calendar years %, last-day
+      V1 SPY>10mo  V2 GTAA5  V3 dual mom  V4 top2  V5 top1  fixed 20% each  SPY held
+2003         13.9      15.8         19.5     20.2     25.6            17.4      13.9
+2004          7.9       9.2         19.0     18.2      5.5            11.4      10.7
+2005          4.8      10.0         13.3      6.2      4.2            12.0       4.8
+2006         15.8      10.4         25.8     23.1     26.6            14.2      15.8
+2007          5.1      15.9         10.0     23.8     27.9            17.4       5.1
+2008          0.3       4.7         -1.2      6.6      1.6           -18.5     -36.8
+2009         21.9      11.0          7.1      5.5     11.1            18.4      26.4
+2010         -1.7       3.7          5.1      9.2     12.6            15.4      15.1
+2011         -3.1       1.0         -1.0    -10.4     -4.6             3.0       1.9
+2012          9.8      -3.8          8.0      9.5     -0.7            10.1      16.0
+2013         32.3       8.6         16.7     26.9     11.0             0.7      32.3
+2014         13.5      -1.0         13.5      5.9     13.5            -3.5      13.5
+2015         -8.4      -5.1         -7.9     -9.9    -15.2            -7.3       1.2
+2016          4.1       1.7          5.9      6.5      5.4             8.7      12.0
+2017         21.7       9.1         19.2     16.2      9.6            13.2      21.7
+2018         -6.5      -0.6         -7.8     -4.9    -11.9            -5.9      -4.6
+2019          8.3       8.1         17.5     10.1     -2.1            18.4      31.2
+2020         18.8       8.7         -2.3     15.7      2.8            11.7      18.3
+2021         28.7      10.5         28.7     29.4     29.4            14.1      28.7
+2022        -21.0      -2.6        -15.6      0.7     14.4            -5.9     -18.2
+2023          8.1       2.8          8.4     -1.7     -4.0            10.8      26.2
+2024         24.9      10.7         24.9     24.7     20.5            11.1      24.9
+2025         12.0      19.8         17.8     29.7     60.9            24.7      17.7
+2026         -1.3       7.4          2.0     -1.3      1.5             4.6       8.5
+
+chosen vs fixed 20% each, gap CI all: [-4.2  1.8] test: [-5.1  1.9]
+
+== index funds, earlier history
+V1 SPY>10mo 1988-01-05 to 2003-07-31 {'cagr': np.float64(0.111), 'vol': np.float64(0.122), 'sharpe': np.float64(0.532), 'maxdd': np.float64(-0.221)} days-of-month CAGR 10.4 11.2 12.2 | index fund {'cagr': np.float64(0.115), 'vol': np.float64(0.166), 'sharpe': np.float64(0.451), 'maxdd': np.float64(-0.475)}
+V1 SPY>10mo 1988-01-05 to 2026-12-21 {'cagr': np.float64(0.094), 'vol': np.float64(0.125), 'sharpe': np.float64(0.543), 'maxdd': np.float64(-0.266)} days-of-month CAGR 8.6 9.5 10.8 | index fund {'cagr': np.float64(0.111), 'vol': np.float64(0.179), 'sharpe': np.float64(0.516), 'maxdd': np.float64(-0.553)}
+V3 dual mom 1997-05-02 to 2003-07-31 {'cagr': np.float64(0.108), 'vol': np.float64(0.144), 'sharpe': np.float64(0.517), 'maxdd': np.float64(-0.192)} days-of-month CAGR 8.3 11.8 13.8 | index fund {'cagr': np.float64(0.05), 'vol': np.float64(0.214), 'sharpe': np.float64(0.153), 'maxdd': np.float64(-0.475)}
+V3 dual mom 1997-05-02 to 2026-12-21 {'cagr': np.float64(0.102), 'vol': np.float64(0.152), 'sharpe': np.float64(0.575), 'maxdd': np.float64(-0.338)} days-of-month CAGR 9.8 10.7 11.7 | index fund {'cagr': np.float64(0.096), 'vol': np.float64(0.193), 'sharpe': np.float64(0.461), 'maxdd': np.float64(-0.553)}
+
+== holdings: latest month-end signal
+V1 SPY>10mo 2026-11-30 {'SPY': np.float64(1.0)} | if signalled at 2026-12-21 {'CASH': np.float64(1.0)}
+V2 GTAA5 2026-11-30 {'SPY': np.float64(0.2), 'CASH': np.float64(0.8)} | if signalled at 2026-12-21 {'CASH': np.float64(1.0)}
+V3 dual mom 2026-11-30 {'EFA': np.float64(1.0)} | if signalled at 2026-12-21 {'SPY': np.float64(1.0)}
+V4 top2 2026-11-30 {'DBC': np.float64(0.5), 'CASH': np.float64(0.5)} | if signalled at 2026-12-21 {'DBC': np.float64(0.5), 'CASH': np.float64(0.5)}
+V5 top1 2026-11-30 {'DBC': np.float64(1.0)} | if signalled at 2026-12-21 {'DBC': np.float64(1.0)}
+price / 10-mo average -1, %: {'SPY': 0.4, 'EFA': -2.3, 'IEF': -0.6, 'GLD': -16.4, 'DBC': -1.2, 'AGG': -0.3, 'CASH': 1.5}
+12-mo return %: {'SPY': 8.4, 'EFA': 9.1, 'IEF': -2.2, 'GLD': -14.4, 'DBC': 31.6, 'AGG': -0.6, 'CASH': 3.8}
+
+== after-the-fact diagnostics (not in PLAN.md, not used to choose)
+weights unchanged when the future is deleted: True
+V1 rebuilt a second way, no costs, CAGR %: 8.42 engine: 8.42
+V1 SPY>10mo: TEST without 2025 6.3 vs SPY 12.6 | ALL: 8.3 vs same-volatility SPY+T-bill mix (68% SPY) 8.3, gap range [-3.9  3.8]
+V2 GTAA5: TEST without 2025 5.7 vs SPY 12.6 | ALL: 6.5 vs same-volatility SPY+T-bill mix (41% SPY) 5.8, gap range [-2.2  3.8]
+V3 dual mom: TEST without 2025 8.5 vs SPY 12.6 | ALL: 9.1 vs same-volatility SPY+T-bill mix (84% SPY) 9.7, gap range [-5.3  4.3]
+V4 top2: TEST without 2025 9.6 vs SPY 12.6 | ALL: 10.5 vs same-volatility SPY+T-bill mix (71% SPY) 8.6, gap range [-3.1  7.6]
+V5 top1: TEST without 2025 11.8 vs SPY 12.6 | ALL: 9.5 vs same-volatility SPY+T-bill mix (97% SPY) 10.8, gap range [-8.8  7.3]
+V5 holdings 2025-26: [('2024-12-31', 'GLD'), ('2025-01-31', 'GLD'), ('2025-02-28', 'GLD'), ('2025-03-31', 'GLD'), ('2025-04-30', 'GLD'), ('2025-05-30', 'GLD'), ('2025-06-30', 'GLD'), ('2025-07-31', 'GLD'), ('2025-08-29', 'GLD'), ('2025-09-30', 'GLD'), ('2025-10-31', 'GLD'), ('2025-11-28', 'GLD'), ('2025-12-31', 'GLD'), ('2026-01-30', 'GLD'), ('2026-02-27', 'GLD'), ('2026-03-31', 'DBC'), ('2026-04-30', 'DBC'), ('2026-05-29', 'DBC'), ('2026-06-30', 'SPY'), ('2026-07-31', 'DBC'), ('2026-08-31', 'DBC'), ('2026-09-30', 'DBC'), ('2026-10-30', 'DBC'), ('2026-11-30', 'DBC')]

@@ -1,0 +1,10 @@
+{
+ "chosen": "V4 TLT month-end",
+ "dev_sharpe": {
+  "V1 overnight": -1.964,
+  "V2 turn of month": 0.292,
+  "V3 bounce": 0.346,
+  "V4 TLT month-end": 0.737,
+  "V5 relay": 0.397
+ }
+}
