@@ -34,7 +34,12 @@ from zoneinfo import ZoneInfo
 # is wanted in Kalshi and the drone.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "metrology"))
 
-from metrology import Lookahead  # noqa: E402
+try:
+    from metrology import Lookahead  # noqa: E402
+except ImportError:
+    # A checkout without that project still gets the guard; only the shared base class is lost.
+    class Lookahead(ValueError):
+        """A value was used before it could have been known."""
 
 ET = ZoneInfo("America/New_York")
 
